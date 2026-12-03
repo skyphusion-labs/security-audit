@@ -1,12 +1,22 @@
 # Changelog
 
-## Unreleased
-
-- **`--model-repo @cf/...` is refused.** Repo mode was accepting a Workers AI model id and then calling K2.7 with no message. The flag now exits 2 and names the requested id. Only K2.7 runs on the Workers AI path, and this flag does not select it.
-
-## 0.3.0
+## 0.3.0 (2026-12-02)
 
 Repo-mode model is **configurable**; PR mode stays on K2.7 Workers AI (no egress).
+
+Fixes since 0.2.1 (0.3.0 was bumped in package.json on 2026-08-05 and never tagged; it ships now):
+
+- **`--model-repo @cf/...` is refused.** Repo mode was accepting a Workers AI model id and then calling K2.7 with no message. The flag now exits 2 and names the requested id. Only K2.7 runs on the Workers AI path, and this flag does not select it.
+- **A model reply with no usable findings array fails the run** (#39).
+- **The PEM redaction rule is bound to a real PEM block** (#23).
+- **The advisory-comment search reads every page and fails on a bad listing** (#27).
+- **The skip filter runs before the PR file cap** (#29).
+- **`--fail-on` is validated and severities compare case-insensitively** (#25).
+- **The report names the commit `--head` resolved to** (#31).
+- **`--max-output-tokens` is validated and its documented defaults are corrected** (#33).
+- **A named base that does not resolve is fatal** (#52).
+- **An empty PR diff reports that there was nothing to audit** (#51).
+- **The coverage job runs the real test suite** (fc#2279, #57).
 
 - **`--model-repo` / `AUDIT_MODEL_REPO`.** Package default remains `moonshotai/kimi-k3` for
   external users. Estate workflows can pin `anthropic/claude-opus-5` (Unified Billing via
